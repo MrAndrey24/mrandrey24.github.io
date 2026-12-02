@@ -52,10 +52,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.mikepenz.markdown.m3.Markdown
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 import portfolio.app.shared.generated.resources.Res
 
-@OptIn(ExperimentalResourceApi::class)
 @Composable
 fun PostDetail(slug: String, onBack: () -> Unit, modifier: Modifier = Modifier) {
 
