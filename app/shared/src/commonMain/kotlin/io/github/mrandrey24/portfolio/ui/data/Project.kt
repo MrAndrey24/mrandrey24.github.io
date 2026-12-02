@@ -33,6 +33,12 @@ data class Project(
 val projects =
     listOf(
         Project(
+            title = "CafeScan",
+            techs = listOf("Kotlin Multiplatform", "Firebase", "Android", "Swift"),
+            link = "https://github.com/MrAndrey24/CafeScan",
+            isComingSoon = false,
+        ),
+        Project(
             title = "Bus a lo Tico",
             techs = listOf("Kotlin Multiplatform", "Firebase", "Android", "Swift"),
             link = "https://github.com/MrAndrey24/Bus-A-Lo-Tico",
