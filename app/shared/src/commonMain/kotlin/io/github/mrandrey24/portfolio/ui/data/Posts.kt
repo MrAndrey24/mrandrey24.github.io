@@ -39,6 +39,6 @@ val posts =
             description =
                 "Solución multiplataforma para el monitoreo inteligente de autobuses en Costa Rica.",
             slug = "busalotico",
-            isComingSoon = false,
+            isComingSoon = true,
         )
     )

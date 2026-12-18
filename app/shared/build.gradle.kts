@@ -40,18 +40,38 @@ kotlin {
     }
   }
 
-  js { browser() }
+  js {
+    browser()
+    binaries.executable()
+  }
+  @OptIn(ExperimentalWasmDsl::class)
+  wasmJs {
+    browser()
+    binaries.executable()
+  }
 
-  @OptIn(ExperimentalWasmDsl::class) wasmJs { browser() }
-
-  androidLibrary {
-    namespace = "io.github.mrandrey24.portfolio.app.shared"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+  android {
+    namespace = "com.example.myapplicationn.shared"
+    compileSdk {
+      version = release(libs.versions.android.compileSdk.get().toInt()) {
+        minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+      }
+    }
     minSdk = libs.versions.android.minSdk.get().toInt()
-
-    compilerOptions { jvmTarget = JvmTarget.JVM_11 }
-    androidResources { enable = true }
-    withHostTest { isIncludeAndroidResources = true }
+    compilerOptions {
+      jvmTarget = JvmTarget.JVM_11
+    }
+    androidResources {
+      enable = true
+    }
+    withHostTest {
+      isIncludeAndroidResources = true
+    }
+    withDeviceTestBuilder {
+      sourceSetTreeName = "test"
+    }.configure {
+      instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
   }
 
   sourceSets {
