@@ -53,9 +53,10 @@ kotlin {
   android {
     namespace = "com.example.myapplicationn.shared"
     compileSdk {
-      version = release(libs.versions.android.compileSdk.get().toInt()) {
-        minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
-      }
+      version =
+          release(libs.versions.android.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+          }
     }
     minSdk = libs.versions.android.minSdk.get().toInt()
     compilerOptions {
@@ -68,10 +69,11 @@ kotlin {
       isIncludeAndroidResources = true
     }
     withDeviceTestBuilder {
-      sourceSetTreeName = "test"
-    }.configure {
-      instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
+          sourceSetTreeName = "test"
+        }
+        .configure {
+          instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
   }
 
   sourceSets {
